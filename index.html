@@ -1,0 +1,600 @@
+<title>Argam Torozyan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+<style>
+  /* Layout: single-column with sticky nav, hero, timeline cards, skills grid */
+  :root {
+    --bg: #f7f6f3;
+    --bg2: #ffffff;
+    --fg: #1a1a1a;
+    --fg2: #555550;
+    --accent: #2a5caa;
+    --accent-light: #dce8f8;
+    --border: #e2e0da;
+    --tag-bg: #eceae4;
+    --tag-fg: #3a3a35;
+    --hero-bg: #1a2340;
+    --hero-fg: #f0f4ff;
+    --hero-sub: #8da4cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111318;
+      --bg2: #1c1f28;
+      --fg: #e8eaf2;
+      --fg2: #8890a8;
+      --accent: #5a8de0;
+      --accent-light: #1a2a48;
+      --border: #2a2f3e;
+      --tag-bg: #22263a;
+      --tag-fg: #aab4cc;
+      --hero-bg: #0d1120;
+      --hero-fg: #e8eaf2;
+      --hero-sub: #6a80aa;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111318;
+    --bg2: #1c1f28;
+    --fg: #e8eaf2;
+    --fg2: #8890a8;
+    --accent: #5a8de0;
+    --accent-light: #1a2a48;
+    --border: #2a2f3e;
+    --tag-bg: #22263a;
+    --tag-fg: #aab4cc;
+    --hero-bg: #0d1120;
+    --hero-fg: #e8eaf2;
+    --hero-sub: #6a80aa;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg2);
+    z-index: 101;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    gap: 16px;
+  }
+  .nav-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg2);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    cursor: pointer;
+    color: var(--fg2);
+    font-size: 13px;
+    line-height: 1;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    background: var(--hero-bg);
+    padding: 64px max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .hero-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid rgba(90,141,224,0.4);
+    flex-shrink: 0;
+  }
+  .hero-text { flex: 1; min-width: 0; }
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    color: var(--hero-fg);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    line-height: 1.1;
+  }
+  .hero-role {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--hero-sub);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-desc {
+    margin-top: 14px;
+    font-size: 15px;
+    color: rgba(240,244,255,0.7);
+    max-width: 540px;
+    line-height: 1.65;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .hero-tag {
+    background: rgba(90,141,224,0.18);
+    color: #a0bce8;
+    border: 1px solid rgba(90,141,224,0.25);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .hero-cta {
+    display: inline-block;
+    margin-top: 22px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta:hover { opacity: 0.88; }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  section { margin-bottom: 56px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .exp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .exp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .exp-company {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  .exp-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .exp-date {
+    font-size: 12px;
+    color: var(--fg2);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .exp-bullets {
+    margin-top: 12px;
+    padding-left: 16px;
+    color: var(--fg2);
+    font-size: 14px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .exp-bullets li { padding-left: 4px; }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .skill-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg2);
+    margin-bottom: 10px;
+  }
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* CONTACT */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .contact-item:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-icon { font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .hero-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .hero-photo { width: 80px; height: 80px; }
+    .nav-links { display: none; }
+    .exp-card { padding: 16px; }
+  }
+</style>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#">Argam Torozyan</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">◑</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <img class="hero-photo" src="/mnt/user-data/attachments/8fb11d2b-4fcf-5116-90bf-4b62a599e149/95b7b52e-image.png" alt="Argam Torozyan">
+    <div class="hero-text">
+      <div class="hero-title">Argam Torozyan</div>
+      <div class="hero-role">Senior QA Engineer</div>
+      <p class="hero-desc">13+ years testing web, mobile and API products. Former Lead QA at a product company with weekly release cycles. Available for freelance and full-time roles.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Manual QA</span>
+        <span class="hero-tag">API Testing</span>
+        <span class="hero-tag">Mobile iOS &amp; Android</span>
+        <span class="hero-tag">SQL</span>
+        <span class="hero-tag">Yerevan, Armenia</span>
+        <span class="hero-tag">Remote</span>
+      </div>
+      <a class="hero-cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Personal Projects</div>
+            <div class="exp-role">Self-initiated</div>
+          </div>
+          <div class="exp-date">2026 — Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built and launched an arcade gaming platform with live games, handling everything from development to deployment</li>
+          <li>Developed an Android app independently, now ready for release on Google Play</li>
+          <li>Managed full SEO setup for the platform, from site structure to on-page optimization</li>
+          <li>Actively building QA automation skills using Playwright and TypeScript, applying AI tools to speed up test writing and coverage</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">AI Tools</span><span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">SEO</span><span class="tag">Android</span><span class="tag">Web</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">MarktGuru Armenia</div>
+            <div class="exp-role">Lead QA Specialist</div>
+          </div>
+          <div class="exp-date">Oct 2023 — Jun 2026</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Led QA across iOS, Android and backend products through weekly release cycles</li>
+          <li>Reduced major production incidents to near-zero over 18 months through shift-left practices and structured release validation</li>
+          <li>Cut manual regression time from ~1 full day to under 2 hours by restructuring test priorities</li>
+          <li>Post-release monitoring with Kibana / Elastic; analytics validation with Mixpanel and GA4</li>
+          <li>Set KPIs for team members, built career path documentation and ran 1:1 growth reviews</li>
+          <li>Participated in hiring: writing job descriptions, screening candidates and conducting interviews</li>
+          <li>Took on PM/PO responsibilities including requirement clarification, backlog grooming and release coordination</li>
+          <li>Conducted root cause analysis on production incidents</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">iOS</span><span class="tag">Android</span><span class="tag">API</span><span class="tag">Kibana</span><span class="tag">Jira</span><span class="tag">Postman</span><span class="tag">Team Lead</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">MarktGuru Armenia</div>
+            <div class="exp-role">QA Engineer</div>
+          </div>
+          <div class="exp-date">Feb 2020 — Oct 2023</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>End-to-end testing for iOS, Android and backend across multiple product squads</li>
+          <li>Built and maintained functional, regression and compatibility test suites</li>
+          <li>Coordinated release validation with product and engineering stakeholders</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Backend</span><span class="tag">Regression</span><span class="tag">Release QA</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Smart Hex</div>
+            <div class="exp-role">QA Engineer</div>
+          </div>
+          <div class="exp-date">Jul 2016 — Feb 2020</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>End-to-end testing for iOS, Android, web and Unity-based games, including Mahjong, one of Asia's biggest multiplayer browser titles</li>
+          <li>Compatibility testing across devices, OS versions and screen sizes</li>
+          <li>Participated in sprint ceremonies, client demos and release validation cycles</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Web</span><span class="tag">Compatibility Testing</span><span class="tag">Agile</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Testlio (Freelance)</div>
+            <div class="exp-role">QA Engineer</div>
+          </div>
+          <div class="exp-date">Nov 2015 — Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Freelance QA for international clients across mobile and web platforms</li>
+          <li>Payment flow testing: Visa, Mastercard, AMEX, PayPal, local bank cards; transaction states, failures, currency handling</li>
+          <li>Functional and exploratory testing across multiple product domains and tech stacks</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Web</span><span class="tag">Mobile</span><span class="tag">Payment Testing</span><span class="tag">Exploratory Testing</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Instigate Mobile</div>
+            <div class="exp-role">QA Analyst</div>
+          </div>
+          <div class="exp-date">Sep 2013 — Jul 2016</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Mobile game QA across iOS, Android, Windows and Amazon mobile platforms</li>
+          <li>Created test documentation, regression suites and release validation processes</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Mobile Games</span><span class="tag">Disney</span><span class="tag">Unity</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Testing</div>
+        <div class="skill-items">
+          <span class="tag">Functional</span>
+          <span class="tag">Regression</span>
+          <span class="tag">Integration</span>
+          <span class="tag">API Testing</span>
+          <span class="tag">Exploratory</span>
+          <span class="tag">UAT</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-items">
+          <span class="tag">Postman</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Charles Proxy</span>
+          <span class="tag">Chrome DevTools</span>
+          <span class="tag">TestRail</span>
+          <span class="tag">Confluence</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Platforms</div>
+        <div class="skill-items">
+          <span class="tag">iOS</span>
+          <span class="tag">Android</span>
+          <span class="tag">Web</span>
+          <span class="tag">Backend</span>
+          <span class="tag">macOS</span>
+          <span class="tag">Windows</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tech</div>
+        <div class="skill-items">
+          <span class="tag">SQL / MySQL</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Playwright</span>
+          <span class="tag">Python (learning)</span>
+          <span class="tag">Unity / C#</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Process</div>
+        <div class="skill-items">
+          <span class="tag">Agile / Scrum</span>
+          <span class="tag">STLC</span>
+          <span class="tag">SDLC</span>
+          <span class="tag">Defect Management</span>
+          <span class="tag">Release QA</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Work Setup</div>
+        <div class="skill-items">
+          <span class="tag">Remote</span>
+          <span class="tag">B2B (IE Armenia)</span>
+          <span class="tag">Full-time</span>
+          <span class="tag">Freelance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <div class="contact-row">
+      <span class="contact-item"><span class="contact-icon">📍</span> Yerevan, Armenia</span>
+      <a class="contact-item" href="https://linkedin.com/in/argam-torozyan" target="_blank"><span class="contact-icon">🔗</span> LinkedIn</a>
+      <span class="contact-item" id="email-item"><span class="contact-icon">✉️</span> <span id="email-text">argam.torozyan@gmail.com</span> <button onclick="copyEmail()" style="background:none;border:none;cursor:pointer;color:var(--accent);font-size:12px;padding:0 0 0 6px;">Copy</button></span>
+    </div>
+  </section>
+</main>
+
+<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme');
+    if (!current) {
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    } else {
+      root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+    try { localStorage.setItem('theme', root.getAttribute('data-theme')); } catch(e) {}
+  }
+
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) {}
+
+  function copyEmail() {
+    const email = 'argam.torozyan@gmail.com';
+    navigator.clipboard.writeText(email).catch(() => {
+      const el = document.getElementById('email-text');
+      const range = document.createRange();
+      range.selectNode(el);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    });
+  }
+</script>
